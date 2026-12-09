@@ -11,7 +11,7 @@
 
 <meta name="author" content="Haley Curtis" />
 
-<meta name="date" content="2026-10-19" />
+<meta name="date" content="2026-12-07" />
 
 <title>WFS Final Project</title>
 
@@ -352,7 +352,7 @@ display: none;
 
 <h1 class="title toc-ignore">WFS Final Project</h1>
 <h4 class="author">Haley Curtis</h4>
-<h4 class="date">2026-10-19</h4>
+<h4 class="date">2026-12-07</h4>
 
 </div>
 
@@ -365,9 +365,7 @@ Questions</a></li>
 <li><a href="#project-organization" id="toc-project-organization">Project Organization</a></li>
 <li><a href="#raw-data" id="toc-raw-data">Raw Data</a>
 <ul>
-<li><a href="#file-1-data_metabarcoding.csv" id="toc-file-1-data_metabarcoding.csv">File 1:
-data_metabarcoding.csv</a></li>
-<li><a href="#file-2-data_pl.csv" id="toc-file-2-data_pl.csv">File 2:
+<li><a href="#file-data_pl.csv" id="toc-file-data_pl.csv">File:
 data_pl.csv</a></li>
 </ul></li>
 <li><a href="#planned-workflow" id="toc-planned-workflow">Planned
@@ -386,32 +384,31 @@ Information</a></li>
 
 <div id="overview" class="section level1">
 <h1>Overview</h1>
-<p><em>My data involves DNA metabarcoding and nutrition results from
-pollen I collected from bumble bees and honey bees during the summer of
-2025. The results will tell me the exact plant composition and
-nutritional value of each pollen sample. The pollen samples were
-collected by catching bees via aerial netting, placing them on ice, then
-using sterile forceps to remove pollen balls from their corbiculae
-(specialized pollen collecting baskets on the hindlegs). Pollen balls
-were collected from twelve honey bees and twelve bumble bees at each
-site. Then, the pollen balls were pooled by genus, analyzed for
-protein-to-lipid ratio, and sent off for DNA metabarcoding. There is
-data from 63 samples total, with each sample having hundreds of hits to
-different plants that were detected in the pollen via DNA metabarcoding.
-The variables I am measuring are sampling period, habitat type,
-individual site, individual bee sample, bee genus, plant genus, number
-of reads, total sum reads, proportion of reads, protein content, lipid
-content, and protein-to-lipid ratio.</em></p>
+<p><em>My data involves nutrition results from pollen I collected from
+bumble bees and honey bees during the summer of 2025. The results will
+tell me the exact nutritional value of each pollen sample. The pollen
+samples were collected by catching bees via aerial netting, placing them
+on ice, then using sterile forceps to remove pollen balls from their
+corbiculae (specialized pollen collecting baskets on the hindlegs).
+Pollen balls were collected from twelve honey bees and twelve bumble
+bees at each site. Then, the pollen balls were pooled by genus and
+analyzed for protein-to-lipid ratio. There is data from 63 samples
+total, though the sampling was paired so that only sites at which bumble
+bees and honey bees were both collected are included. The variables I am
+measuring are sampling period, habitat type, bee genus, plant genus,
+protein content, lipid content, and protein-to-lipid ratio. I want to
+see how bee genus, habitat type, and sampling period impact the
+nutritional content of collected pollen.</em></p>
 </div>
 <div id="research-questions" class="section level1">
 <h1>Research Questions</h1>
 <ol style="list-style-type: decimal">
-<li><em>How does time period impact the protein-to-lipid content of
-honey bee and bumble bee pollen at different habitat types?</em></li>
-<li><em>Which plants are most important for bumble bees at each time
-period?</em></li>
-<li><em>Are honey bees and bumble bees collecting from similar or
-different plants at the same sites and times?</em></li>
+<li><em>How does habitat influence the nutritional content of the
+pollen?</em></li>
+<li><em>How does time period influence the nutritional content of the
+pollen?</em></li>
+<li><em>How does bee genus influence the nutritional content of the
+pollen?</em></li>
 </ol>
 </div>
 <div id="rationale" class="section level1">
@@ -422,8 +419,7 @@ and by honey bees versus bumble bees. Prior work has shown that bumble
 bees prefer or require higher protein-to-lipid ratios than honey bees
 and that forest habitats are better nutritionally for bumble bees. I am
 interested to see what my data can add concerning how time period
-influences protein-to-lipid ratios and which plants specifically are
-causing these ratios to shift. I hope to include this data in a
+influences protein-to-lipid ratios. I hope to include this data in a
 manuscript I am writing this semester.</em></p>
 </div>
 <div id="project-organization" class="section level1">
@@ -438,7 +434,6 @@ tweezers. The sample size is 63.</strong></p>
 ├── final-project.Rmd
 ├── data_processed
 ├── data_raw/
-│   ├── data_metabarcoding.csv
 │   └── data_pl.csv
 ├── scripts
 └── outputs_figures
@@ -487,12 +482,11 @@ edited.</td>
 </tr>
 </tbody>
 </table>
-<p>The project is stored in a GitHub repository: <a href="https://github.com/hec5351/WFS-Final-Project" class="uri">https://github.com/hec5351/WFS-Final-Project</a></p>
+<p>The project is stored in a GitHub repository: <a href="https://github.com/hec5351/WFS-Final-Project" class="uri">https://github.com/hec5351/WFS-Final-Project</a> The report
+is published at <a href="https://hec5351.github.io/WFS-Final-Project/" class="uri">https://hec5351.github.io/WFS-Final-Project/</a></p>
 </div>
 <div id="raw-data" class="section level1">
 <h1>Raw Data</h1>
-<p><em>Replace this paragraph with a sentence or two about your data
-overall: how many files you have, and where they came from.</em></p>
 <p>These are the files currently in <code>data_raw/</code>:</p>
 <pre class="r"><code>raw_files &lt;- list.files(&quot;data_raw&quot;, full.names = TRUE)
 knitr::kable(data.frame(file = basename(raw_files),
@@ -506,130 +500,17 @@ knitr::kable(data.frame(file = basename(raw_files),
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">data_metabarcoding.csv</td>
-<td align="right">461.7</td>
+<td align="left">data_pl.csv</td>
+<td align="right">5.1</td>
 </tr>
 <tr class="even">
-<td align="left">data_pl.csv</td>
-<td align="right">4.9</td>
-</tr>
-<tr class="odd">
 <td align="left">README.md</td>
 <td align="right">2.2</td>
 </tr>
 </tbody>
 </table>
-<div id="file-1-data_metabarcoding.csv" class="section level2">
-<h2>File 1: data_metabarcoding.csv</h2>
-<ul>
-<li><strong>Source:</strong> <em>Collected by Haley Curtis during Summer
-2025</em></li>
-<li><strong>Link:</strong> <em><a href="https://github.com/hec5351/WFS-Final-Project/blob/main/data_raw/data_metabarcoding.csv" class="uri">https://github.com/hec5351/WFS-Final-Project/blob/main/data_raw/data_metabarcoding.csv</a>.</em></li>
-<li><strong>Date accessed:</strong> <em>10/08/2026</em></li>
-<li><strong>License or terms of use:</strong> <em>Private until
-publication</em></li>
-<li><strong>Citation:</strong> <em>Citation to be generated upon
-publication</em></li>
-</ul>
-<p><em>This data were collected by Haley Curtis during the summer of
-2025. The data were collected from pollen balls of honey bees and bumble
-bees across multiple habitats and sampling periods throughout the
-summer. One row represents one bee, the plant genus in its pollen, and
-the proportion of that plant genus (one bee can have multiple
-rows).</em></p>
-<pre class="r"><code>file1 &lt;- read.csv(&quot;data_raw/data_metabarcoding.csv&quot;, stringsAsFactors = FALSE, na.strings = &quot;&quot;)</code></pre>
-<p>This file has 13339 rows and 3 columns. Here are the first few
-rows:</p>
-<pre class="r"><code>knitr::kable(head(file1))</code></pre>
-<table>
-<thead>
-<tr class="header">
-<th align="left">bee_id</th>
-<th align="right">proportion</th>
-<th align="left">plant_genus</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.7015780</td>
-<td align="left">Abelia</td>
-</tr>
-<tr class="even">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.0021856</td>
-<td align="left">Agastache</td>
-</tr>
-<tr class="odd">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.0437120</td>
-<td align="left">Allium</td>
-</tr>
-<tr class="even">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.0043712</td>
-<td align="left">Alternanthera</td>
-</tr>
-<tr class="odd">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.0021856</td>
-<td align="left">Ambrosia</td>
-</tr>
-<tr class="even">
-<td align="left">BB_Arb_Aug2</td>
-<td align="right">0.0021856</td>
-<td align="left">Ammodaucus</td>
-</tr>
-</tbody>
-</table>
-<p>And here is the type of each column, as R reads it:</p>
-<pre class="r"><code>str(file1)</code></pre>
-<pre><code>## &#39;data.frame&#39;:    13339 obs. of  3 variables:
-##  $ bee_id     : chr  &quot;BB_Arb_Aug2&quot; &quot;BB_Arb_Aug2&quot; &quot;BB_Arb_Aug2&quot; &quot;BB_Arb_Aug2&quot; ...
-##  $ proportion : num  0.70158 0.00219 0.04371 0.00437 0.00219 ...
-##  $ plant_genus: chr  &quot;Abelia&quot; &quot;Agastache&quot; &quot;Allium&quot; &quot;Alternanthera&quot; ...</code></pre>
-<div id="data-dictionary-for-file-1-data_metabarcoding.csv" class="section level3">
-<h3>Data dictionary for file 1: data_metabarcoding.csv</h3>
-<table style="width:100%;">
-<colgroup>
-<col width="27%" />
-<col width="36%" />
-<col width="16%" />
-<col width="19%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Variable</th>
-<th>Description</th>
-<th>Type</th>
-<th>Units</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>bee_id</code></td>
-<td><em>identifies the bee</em></td>
-<td><em>text/foreign key</em></td>
-<td></td>
-</tr>
-<tr class="even">
-<td><code>plant_genus</code></td>
-<td><em>plant genus found in pollen</em></td>
-<td><em>float</em></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td><code>plant_proportion</code></td>
-<td><em>plant proportion found in each pollen</em></td>
-<td><em>float</em></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div id="file-2-data_pl.csv" class="section level2">
-<h2>File 2: data_pl.csv</h2>
+<div id="file-data_pl.csv" class="section level2">
+<h2>File: data_pl.csv</h2>
 <ul>
 <li><strong>Source:</strong> <em>Collected by Haley Curtis during Summer
 2025</em></li>
@@ -640,238 +521,130 @@ publication</em></li>
 <li><strong>Citation:</strong> <em>Citation to be generated upon
 publication</em></li>
 </ul>
-<p><em>This data were collected by Haley Curtis during the summer of
+<p><em>These data were collected by Haley Curtis during the summer of
 2025. The data were collected from pollen balls of honey bees and bumble
 bees across multiple habitats and sampling periods throughout the
 summer. One row represents one bee and the protein-to-lipid (P:L) values
 associated with it.</em></p>
 <pre class="r"><code>file2 &lt;- read.csv(&quot;data_raw/data_pl.csv&quot;, stringsAsFactors = FALSE, na.strings = &quot;&quot;)</code></pre>
-<p>This file has 48 rows and 22 columns. Here are the first few
+<p>This file has 57 rows and 10 columns. Here are the first few
 rows:</p>
 <pre class="r"><code>knitr::kable(head(file2))</code></pre>
 <table>
 <colgroup>
-<col width="9%" />
-<col width="4%" />
-<col width="5%" />
-<col width="5%" />
-<col width="7%" />
-<col width="5%" />
-<col width="10%" />
 <col width="11%" />
-<col width="4%" />
+<col width="10%" />
+<col width="6%" />
+<col width="6%" />
 <col width="8%" />
-<col width="1%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
-<col width="2%" />
+<col width="6%" />
+<col width="13%" />
+<col width="14%" />
+<col width="11%" />
+<col width="10%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th align="left">bee_id</th>
-<th align="left">date</th>
+<th align="left">date_collected</th>
 <th align="left">bee_genus</th>
 <th align="left">bee_caste</th>
 <th align="left">site</th>
 <th align="left">site_type</th>
 <th align="right">concentration_lipid</th>
 <th align="right">concentration_protein</th>
-<th align="right">pl_ratio</th>
+<th align="right">concentration_pl</th>
 <th align="left">sampling_period</th>
-<th align="left">X</th>
-<th align="left">X.1</th>
-<th align="left">X.2</th>
-<th align="left">X.3</th>
-<th align="left">X.4</th>
-<th align="left">X.5</th>
-<th align="left">X.6</th>
-<th align="left">X.7</th>
-<th align="left">X.8</th>
-<th align="left">X.9</th>
-<th align="left">X.10</th>
-<th align="left">X.11</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">BBPol_RR2_June</td>
-<td align="left">6/5/25</td>
+<td align="left">BBPol_Arb_April</td>
+<td align="left">4/28/25</td>
 <td align="left">Bombus</td>
-<td align="left">Worker</td>
-<td align="left">RR2</td>
-<td align="left">Forest</td>
-<td align="right">47.615</td>
-<td align="right">330.8700</td>
-<td align="right">6.948861</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">Queen</td>
+<td align="left">Arboretum</td>
+<td align="left">Valley</td>
+<td align="right">67.195</td>
+<td align="right">243.9975</td>
+<td align="right">3.631185</td>
+<td align="left">Spring</td>
 </tr>
 <tr class="even">
-<td align="left">BBPol_RS_June</td>
-<td align="left">6/9/25</td>
+<td align="left">BBPol_FB_April</td>
+<td align="left">4/29/25</td>
 <td align="left">Bombus</td>
-<td align="left">Worker</td>
-<td align="left">Rock Springs</td>
-<td align="left">Edge</td>
-<td align="right">43.288</td>
-<td align="right">336.3525</td>
-<td align="right">7.770110</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-</tr>
-<tr class="odd">
-<td align="left">HBPol_RS_June</td>
-<td align="left">6/9/25</td>
-<td align="left">Apis</td>
-<td align="left">Worker</td>
-<td align="left">Rock Springs</td>
-<td align="left">Edge</td>
-<td align="right">49.867</td>
-<td align="right">291.4350</td>
-<td align="right">5.844246</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-</tr>
-<tr class="even">
-<td align="left">BBPol_FB_June</td>
-<td align="left">6/10/25</td>
-<td align="left">Bombus</td>
-<td align="left">Worker</td>
+<td align="left">Queen</td>
 <td align="left">Fairbrook</td>
 <td align="left">Valley</td>
-<td align="right">51.590</td>
-<td align="right">262.9479</td>
-<td align="right">5.096876</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
+<td align="right">69.908</td>
+<td align="right">250.2000</td>
+<td align="right">3.578990</td>
+<td align="left">Spring</td>
 </tr>
 <tr class="odd">
-<td align="left">HBPol_FB_June</td>
-<td align="left">6/10/25</td>
-<td align="left">Apis</td>
-<td align="left">Worker</td>
-<td align="left">Fairbrook</td>
-<td align="left">Valley</td>
-<td align="right">70.332</td>
-<td align="right">241.8150</td>
-<td align="right">3.438193</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
+<td align="left">BBPol_RS_April</td>
+<td align="left">4/30/25</td>
+<td align="left">Bombus</td>
+<td align="left">Queen</td>
+<td align="left">Rock Springs</td>
+<td align="left">Edge</td>
+<td align="right">38.153</td>
+<td align="right">254.3925</td>
+<td align="right">6.667693</td>
+<td align="left">Spring</td>
 </tr>
 <tr class="even">
-<td align="left">BBPol_Colyer_June</td>
-<td align="left">6/11/25</td>
+<td align="left">BBPol_Colyer_May</td>
+<td align="left">5/2/25</td>
 <td align="left">Bombus</td>
-<td align="left">Worker</td>
+<td align="left">Queen</td>
 <td align="left">Colyer</td>
 <td align="left">Edge</td>
-<td align="right">48.575</td>
-<td align="right">287.5371</td>
-<td align="right">5.919447</td>
-<td align="left">June</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
-<td align="left">NA</td>
+<td align="right">50.756</td>
+<td align="right">258.3450</td>
+<td align="right">5.089940</td>
+<td align="left">Spring</td>
+</tr>
+<tr class="odd">
+<td align="left">BBPol_RR1_May</td>
+<td align="left">5/7/25</td>
+<td align="left">Bombus</td>
+<td align="left">Queen</td>
+<td align="left">RR1</td>
+<td align="left">Forest</td>
+<td align="right">55.573</td>
+<td align="right">344.1825</td>
+<td align="right">6.193340</td>
+<td align="left">Spring</td>
+</tr>
+<tr class="even">
+<td align="left">BBPol_Scotia_May</td>
+<td align="left">5/8/25</td>
+<td align="left">Bombus</td>
+<td align="left">Queen</td>
+<td align="left">Scotia</td>
+<td align="left">Edge</td>
+<td align="right">77.568</td>
+<td align="right">227.3914</td>
+<td align="right">2.931511</td>
+<td align="left">Spring</td>
 </tr>
 </tbody>
 </table>
 <p>And here is the type of each column, as R reads it:</p>
 <pre class="r"><code>str(file2)</code></pre>
-<pre><code>## &#39;data.frame&#39;:    48 obs. of  22 variables:
-##  $ bee_id               : chr  &quot;BBPol_RR2_June&quot; &quot;BBPol_RS_June&quot; &quot;HBPol_RS_June&quot; &quot;BBPol_FB_June&quot; ...
-##  $ date                 : chr  &quot;6/5/25&quot; &quot;6/9/25&quot; &quot;6/9/25&quot; &quot;6/10/25&quot; ...
-##  $ bee_genus            : chr  &quot;Bombus&quot; &quot;Bombus&quot; &quot;Apis&quot; &quot;Bombus&quot; ...
-##  $ bee_caste            : chr  &quot;Worker&quot; &quot;Worker&quot; &quot;Worker&quot; &quot;Worker&quot; ...
-##  $ site                 : chr  &quot;RR2&quot; &quot;Rock Springs&quot; &quot;Rock Springs&quot; &quot;Fairbrook&quot; ...
-##  $ site_type            : chr  &quot;Forest&quot; &quot;Edge&quot; &quot;Edge&quot; &quot;Valley&quot; ...
-##  $ concentration_lipid  : num  47.6 43.3 49.9 51.6 70.3 ...
-##  $ concentration_protein: num  331 336 291 263 242 ...
-##  $ pl_ratio             : num  6.95 7.77 5.84 5.1 3.44 ...
-##  $ sampling_period      : chr  &quot;June&quot; &quot;June&quot; &quot;June&quot; &quot;June&quot; ...
-##  $ X                    : logi  NA NA NA NA NA NA ...
-##  $ X.1                  : logi  NA NA NA NA NA NA ...
-##  $ X.2                  : logi  NA NA NA NA NA NA ...
-##  $ X.3                  : logi  NA NA NA NA NA NA ...
-##  $ X.4                  : logi  NA NA NA NA NA NA ...
-##  $ X.5                  : logi  NA NA NA NA NA NA ...
-##  $ X.6                  : logi  NA NA NA NA NA NA ...
-##  $ X.7                  : logi  NA NA NA NA NA NA ...
-##  $ X.8                  : logi  NA NA NA NA NA NA ...
-##  $ X.9                  : logi  NA NA NA NA NA NA ...
-##  $ X.10                 : logi  NA NA NA NA NA NA ...
-##  $ X.11                 : logi  NA NA NA NA NA NA ...</code></pre>
+<pre><code>## &#39;data.frame&#39;:    57 obs. of  10 variables:
+##  $ bee_id               : chr  &quot;BBPol_Arb_April&quot; &quot;BBPol_FB_April&quot; &quot;BBPol_RS_April&quot; &quot;BBPol_Colyer_May&quot; ...
+##  $ date_collected       : chr  &quot;4/28/25&quot; &quot;4/29/25&quot; &quot;4/30/25&quot; &quot;5/2/25&quot; ...
+##  $ bee_genus            : chr  &quot;Bombus&quot; &quot;Bombus&quot; &quot;Bombus&quot; &quot;Bombus&quot; ...
+##  $ bee_caste            : chr  &quot;Queen&quot; &quot;Queen&quot; &quot;Queen&quot; &quot;Queen&quot; ...
+##  $ site                 : chr  &quot;Arboretum&quot; &quot;Fairbrook&quot; &quot;Rock Springs&quot; &quot;Colyer&quot; ...
+##  $ site_type            : chr  &quot;Valley&quot; &quot;Valley&quot; &quot;Edge&quot; &quot;Edge&quot; ...
+##  $ concentration_lipid  : num  67.2 69.9 38.2 50.8 55.6 ...
+##  $ concentration_protein: num  244 250 254 258 344 ...
+##  $ concentration_pl     : num  3.63 3.58 6.67 5.09 6.19 ...
+##  $ sampling_period      : chr  &quot;Spring&quot; &quot;Spring&quot; &quot;Spring&quot; &quot;Spring&quot; ...</code></pre>
 <div id="data-dictionary-for-file-2-data_pl.csv" class="section level3">
 <h3>Data dictionary for file 2: data_pl.csv</h3>
 <table style="width:100%;">
@@ -909,7 +682,7 @@ rows:</p>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>date</code></td>
+<td><code>date_collected</code></td>
 <td><em>date the bee was caught</em></td>
 <td><em>date</em></td>
 <td></td>
@@ -962,23 +735,24 @@ tests, and use them to report the crucial differences in plant and
 nutrient content.</em></p>
 <div id="data-cleaning" class="section level2">
 <h2>Data cleaning</h2>
-<p><em>I expect that I will need to filter out plants in low proportions
-in the pollen. This way, the dataset will not be dominated by irrelevant
-plants.</em></p>
+<p><em>I will need to filter the data so that I have two different
+datasets: one that includes queens and one that excludes them. This is
+because queens have different nutritional needs from workers, so
+excluding the queens from certain analyses will prevent bias in the
+results.</em></p>
 </div>
 <div id="visualization" class="section level2">
 <h2>Visualization</h2>
-<p><em>I plan to make violin plots of the data_pl dataset and a heatmap
-of the data_metabarcoding data set. That way, I will be able to compare
-macro-nutrient value differences in pollen and attribute them to
-specific plants. I will know the answers to my quesetions regarding
+<p><em>I plan to make violin plots of the protein, lipid, and P:L
+content of bumble bees and honey bees across habitat and sampling
+period. That way, I will be able to compare macro-nutrient value
+differences in pollen. I will be able to answer my questions regarding
 differences between time, space, and genus.</em></p>
 </div>
 <div id="analysis" class="section level2">
 <h2>Analysis</h2>
 <p><em>I expect to know which pollens have low versus high protein
-content. From this, I can determine which plants specifically are
-causing these changes and identify important and vulnerable times for
+content. From this, I can identify important and vulnerable times for
 native bees.</em></p>
 </div>
 </div>
