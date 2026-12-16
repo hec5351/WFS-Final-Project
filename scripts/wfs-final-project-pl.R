@@ -19,6 +19,12 @@ data_pl_no_queens <- data_pl %>% # Exclude queens
   filter(bee_caste != "Queen")
 write.csv(data_pl_no_queens, file = "data_pl_no_queens.csv", row.names = FALSE) #save script to data_processed
 
+
+
+#save as csv to data_processed
+write.csv(data_pl, file = "data_pl.csv", row.names = FALSE)
+write.csv(data_pl_no_queens, file = "data_pl_no_queens.csv", row.names = FALSE) #save script to data_processed
+
 #Step 3: Create models (ANOVA) and run normality tests
 #These models are used to determine significance between factors.
 #Model: #blocked factorial model
@@ -29,7 +35,7 @@ write.csv(data_pl_no_queens, file = "data_pl_no_queens.csv", row.names = FALSE) 
 #Q-Q Plot: compares the values in my data to a standard normal distribution. The more linear the distribution, the more normal my data distribution,
 #Shapiro-Wilk test: establishes if my data comes from a population with a normal distribution by comparing my data with the expected values if it was perfectly normal. 1 is a perfect normal distribution. 
 #Protein (Queens Included):
-prot_blocked <- aov(contration_protein ~ bee_id * sampling_period + bee_id * site_type, data = data_pl)
+prot_blocked <- aov(concentration_protein ~ bee_id * sampling_period + bee_id * site_type, data = data_pl)
 AICc(prot_blocked) #596.9805
 summary(prot_blocked)
 TukeyHSD(prot_blocked) 
@@ -184,4 +190,7 @@ ggplot(data_pl_no_queens, aes(x = site_type, y = concentration_lipid, fill = bee
   theme(text = element_text(family = "serif", color = "black"), axis.text = element_text(size=20), axis.title = element_text(size=20), legend.title = element_text(size = 20), legend.text = element_text(size=20))
 #Save Figure
 ggsave("Figure1i.svg", width = 8, height = 6)
+
+
+
 
