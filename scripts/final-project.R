@@ -57,3 +57,4 @@ ggplot(data_pl, aes(x = site_type, y = concentration_pl, fill = bee_id)) +
 
 ###### save figure
 ggsave("outputs_figures/Figure1c.svg", width = 8, height = 6)
+
