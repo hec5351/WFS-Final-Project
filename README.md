@@ -21,7 +21,7 @@ These differences will help establish how honey bees and bumble bees differ in p
 **scripts**: The R Markdown final containing my analysis.  
 
 
-**output_figures**: Figures generated from my analysis  
+**output_figures**: Figures generated from my analysis.  
 
 
 **My data source**: This data was collected in central Pennsylvania during the Summer of 2026 via aerial netting of bumble bees and honey bees and removal of pollen with tweezers.
