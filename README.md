@@ -1,37 +1,39 @@
-## Project Title: Pollen Collection Needs Shift by Bee Species, Habitat, and Season. 
+## Project Title: Pollen Nutrient Content by Bee Genus, Habitat, and Season. 
 
 
 This project aims to compare the pollen composition of bumble bee and honey bee pollen. Pollen was collected from bumble bees and honey bees from three
-different habitat types in Pennsylvania across June, July and August. Through DNA metabarcoding and pollen nutritional assays (Bradford and Vanillin assays), differences 
-can be determined in protein content, lipid content, Protein:Lipid ratio, and plant composition of the pollen across habitat type, sampling period, and species. 
-These differences will help establish how honey bees and bumble bees differ in pollen nutritional needs. Thus, the results will also help understand how these bees 
-differentially partition their resources across environmental contexts.  
+different habitat types in Pennsylvania across June, July, and August. Using pollen nutritional assays (Bradford and Vanillin assays), we determined differences in nutritional content via the protein-to-lipid (P:L) ratio in pollen collected by bumble bees and honey bees across habitat type and sampling period. 
+These differences will help establish how honey bees and bumble bees differ in pollen nutritional needs. 
 
 
 ### My folder structure:  
 
 
-**WFS-final-project**: Parent directory that contains the following directories: data_raw ; data_processed ; scripts ; outputs_figures ; outputs_tables  
+**WFS-final-project**: Parent directory that contains the following directories: data_raw ; data_processed ; scripts ; outputs_figures   
 
 
 **data_raw**: my CSV files that will be untouched  
 
 
-**data_processed**: My processed CSV finals  
+**data_processed**: My processed CSV files  
 
 
-**scripts**: all of the R Scripts that contain my analysis  
-
-
-**output_tables**: Tables generated from my analysis  
+**scripts**: The R Markdown final containing my analysis.  
 
 
 **output_figures**: Figures generated from my analysis  
 
 
-**My data source**: This data was collected in central Pennsylvania during the Summer of 2026 via aerial netting of bumble bees and honey bees and removal of pollen with 
-tweezers. The sample size is 63.
+**My data source**: This data was collected in central Pennsylvania during the Summer of 2026 via aerial netting of bumble bees and honey bees and removal of pollen with tweezers.
 
 The project is stored in a GitHub repository: <https://github.com/hec5351/WFS-Final-Project>
 The report is published at <https://hec5351.github.io/WFS-Final-Project/>
 
+### Packages needed
+
+The R packages needed are dplyr, tidyverse, and ggplot2.
+
+
+### Instructions
+
+Download the .Rmd file stored in the scripts folder. From there, load the required packages and run all commands in the order they appear. Alternatively, click "Knit" and view the analysis as HTML. 
