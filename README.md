@@ -8,6 +8,14 @@ These differences will help establish how honey bees and bumble bees differ in p
 
 ### My folder structure:  
 
+**README.md**: Contains data structure and instructions on how to run the analysis.
+
+
+**final.project.Rmd**: The markdown file containing my analysis.
+
+
+**final-project.html**: The knitted HTML final of my analysis.
+
 
 **WFS-final-project**: Parent directory that contains the following directories: data_raw ; data_processed ; scripts ; outputs_figures   
 
@@ -16,9 +24,6 @@ These differences will help establish how honey bees and bumble bees differ in p
 
 
 **data_processed**: My processed CSV file.  
-
-
-**scripts**: The R Markdown final containing my analysis.  
 
 
 **output_figures**: Figures generated from my analysis.  
@@ -36,4 +41,4 @@ The R packages needed are dplyr, tidyverse, and ggplot2.
 
 ### Instructions
 
-Download the .Rmd file stored in the scripts folder. From there, load the required packages and run all commands in the order they appear. Alternatively, click "Knit" and view the analysis as HTML. 
+Download the .Rmd file stored in the  folder. From there, load the required packages and run all commands in the order they appear. Alternatively, click "Knit" and view the analysis as HTML. 
