@@ -12,10 +12,10 @@ These differences will help establish how honey bees and bumble bees differ in p
 **WFS-final-project**: Parent directory that contains the following directories: data_raw ; data_processed ; scripts ; outputs_figures   
 
 
-**data_raw**: my CSV files that will be untouched  
+**data_raw**: My CSV files that will remain untouched.  
 
 
-**data_processed**: My processed CSV files  
+**data_processed**: My processed CSV file.  
 
 
 **scripts**: The R Markdown final containing my analysis.  
