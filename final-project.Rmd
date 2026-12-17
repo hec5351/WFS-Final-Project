@@ -1,0 +1,243 @@
+---
+title: "WFS Final Project"
+author: "Haley Curtis"
+date: "`r Sys.Date()`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+knitr::opts_knit$set(root.dir = "../WFS-final-project")
+```
+
+# Questions and Background
+
+## Background
+
+*My data cover the nutritional value of pollen I collected from bumble bees (genus Bombus) and honey bees (genus Apis) in summer 2025. I collected the pollen samples by catching bees with aerial nets, placing them on ice, and using sterile forceps to remove pollen balls from their corbiculae (specialized pollen-collecting baskets on the hind legs). Pollen balls were collected from honey bees and bumble bees at 12 sites in June, July, early August, and late August. These 12 sites consisted of 3 site types: valley, edge, and forest. Each site type had 3 individual sites to act as replicates. I use the terms site type and habitat interchangeably in this report. I pooled the pollen balls by genus and analyzed the protein-to-lipid (P:L) ratio. P:L is obtained by dividing the total protein content of the pollen by its total lipid content. This will allow me to quantify the total nutritional content of the pollen. Typically, the higher the P:L, the more nutrient-dense the pollen. Therefore, I want to see whether P:L changes across sampling periods and site types for two prominent pollinators in Pennsylvania. Identifying places and times when P:L is low will help me determine when and where bees may be vulnerable due to inadequate nutrition. There is data from 57 samples total. The variables I am measuring are sampling period, habitat type, bee genus, and protein-to-lipid ratio.*
+
+## Research Questions
+
+1. *How does habitat influence the nutritional content of the pollen?*
+2. *How does sampling period influence the nutritional content of the pollen?*
+3. *How does bee genus influence the nutritional content of the pollen?*
+
+## Rationale
+
+*The goal of the study is to examine nutritional differences in pollen collected at different times, across habitat types, and by honey bees versus bumble bees. Prior work has shown that bumble bees prefer or require higher protein-to-lipid ratios than honey bees and that forest habitats are better nutritionally for bumble bees. I am interested in what my data can add about how time period and habitat influence protein-to-lipid ratios. Using box plots and violin plots, I will be able to see how nutrition differs across genus, sampling periods, and habitat type. I hope to include this data in a manuscript I am writing this semester. This data matters because bees are crucial to pollinating crops that humans rely on to survive. This data will expand knowledge of bees' nutritional needs, helping scientists conserve our native pollinators.*
+
+# Data: source and preparation in R 
+
+*WFS-final-project: Parent directory that contains the following directories: final-project.Rmd ; final-project.hmtl ; data_raw ; data_processed ; scripts ; outputs_figures ; README.md. My data source: This data was collected in central Pennsylvania during the Summer of 2025 via aerial netting of bumble bees and honey bees and removal of pollen with tweezers. The sample size is 57. This data can be obtained by downloading it from the following link: https://github.com/hec5351/WFS-Final-Project. There is one raw data file titled data_raw.csv. Each row in this dataset represents one pooled pollen sample per bee genus at each site. The columns are individual bee id, date collected, bee genus, bee caste, site, site type, sampling period, lipid concentration, protein concentration, and protein:lipid concentration. Data_processed contains one file. This file is the same as data_pl.csv, except an error in labeling is corrected.*
+
+```
+WFS-final-project/
+├── final-project.Rmd
+├── final-project.html
+├── data_processed
+    └── data_pl.csv
+├── data_raw/
+│   └── data_pl.csv
+└── outputs_figures
+│   └── Figure1a.svg
+│   └── Figure1b.svg
+│   └── Figure1c.svg
+└── scripts
+│   └── final-project.R
+└── README.md
+```
+
+| Folder or file | What it holds |
+|----------------|---------------|
+| `final-project.Rmd` | This report containing my analysis. |
+| `final-project.html` | The knitted HTML of this report. |
+| `README.md` | A short description of the project. |
+| `data_raw` | The original data files, exactly as downloaded. These are never edited. |
+| `data_processed` | Cleaned data. |
+| `scripts` | Containsmy analysis in a .R format. |
+| `outputs_figures` | Figures produced by the scripts. |
+
+## Raw Data
+
+These are the files currently in `data_raw/`:
+
+```{r raw-file-list}
+raw_files <- list.files("data_raw", full.names = TRUE)
+knitr::kable(data.frame(file = basename(raw_files),
+                        size_kb = round(file.size(raw_files) / 1024, 1)))
+```
+
+### File: data_pl.csv
+
+- **Source:** *Collected by Haley Curtis during Summer 2025*
+- **Link:** *https://github.com/hec5351/WFS-Final-Project/blob/main/data_raw/data_pl.csv,*
+- **Date accessed:** *10/08/2026*
+- **License or terms of use:** *Private until publication*
+- **Citation:** *Citation to be generated upon publication*
+
+*These data were collected by Haley Curtis during the summer of 2025. The data were collected from pollen balls of honey bees and bumble bees across multiple habitats and sampling periods throughout the summer. One row represents one bee and the protein-to-lipid (P:L) values associated with it.*
+
+```{r read-file-1}
+file1 <- read.csv("data_raw/data_pl.csv", stringsAsFactors = FALSE, na.strings = "")
+```
+
+This file has `r nrow(file1)` rows and `r ncol(file1)` columns. Here are the first few rows:
+
+```{r head-file-21
+knitr::kable(head(file1))
+```
+
+And here is the type of each column, as R reads it:
+
+```{r str-file1}
+str(file1)
+```
+
+
+## Planned Workflow
+
+*I plan to put this dataset into R, run a significant test, and report the differences in P:L content across time, space, and genus. I also want to plot the data to see the overall patterns of how P:L changes across time, space, and genus.*
+
+### Data cleaning
+
+*I will need to filter the bee_id label in my data, as it reads incorrectly in R. I suspect this is because of a human error during data input.*
+
+### Visualization
+
+*I plan to make violin plots of the P:L content of bumble bees and honey bees across habitat and sampling period. That way, I will be able to compare nutrient value differences in pollen. I will also make box plots of P:L content across sampling period and site type.*
+
+# Analysis in R and Figures
+
+*I expect to know which sampling periods and site types in my data have low versus high P:L content for honey bees and bumble bees. From this, I can identify important and vulnerable times for native bees.*
+
+## Step 1: Load Packages
+
+```{r load-packages}
+library(dplyr) #core functions
+library(tidyverse) #core functions
+library(ggplot2) #used to generate plots
+```
+
+## Step 2: Load Datasets
+
+### Dataset Summary
+*Data is in long format, with each bee as its own row. The values in the columns are day collected, bee ID (Bombus or Apis), bee caste, site, site type, sampling period, concentration of lipids in the sample, concentration of protein in the sample, and protein-to-lipid ratio in the sample.*
+
+
+
+
+```{r load-data}
+data_pl <- read.csv("data_raw/data_pl.csv")
+data_pl$bee_id <- trimws(data_pl$bee_id) # Trimmed because one bumble bee sample was mislabeled in Excel; this fixes the format
+
+# save data
+write.csv(data_pl, file = "data_processed/data_pl.csv", row.names = FALSE)
+```
+
+## Step 3: Run anova on the data
+*Compare if the P:L concentration in pollen differs significantly between bee genus, habitat, and sampling period.*
+
+```{r anova}
+pl_aov <- aov(concentration_pl ~ bee_id * sampling_period + bee_id * site_type, data = data_pl)
+summary(pl_aov)
+```  
+
+
+## Step 4: Create plots using ggplot2
+
+### Figure 1a-c: Protein-Lipid ratio comparisons
+
+#### Figure 1a: Protein:Lipid ratio between honey bees and bumble bees
+
+*Plot Figure:*
+
+```{r my-plot1, echo=FALSE, fig.width=7, fig.height=5}
+ggplot(data_pl, aes(x = bee_id, y = concentration_pl)) + geom_violin(aes(fill = bee_id)) +
+  stat_summary(fun = "mean", geom = "crossbar", width = 1, color = "black") +  
+  geom_point(position=position_jitterdodge(), alpha = 0.5) +
+  theme(text = element_text(family = "serif", color = "black"), axis.text = element_text(size=20), axis.title = element_text(size=20), legend.title = element_text(size = 20), legend.text = element_text(size=20))
+ggsave("outputs_figures/Figure1a.svg", width = 8, height = 6)
+```
+*P:L content in honey bees (Apis) and bumble bees (Bombus). Data includes samples across all sampling periods and site types. p=0.23.*
+
+
+#### Figure 1b: Protein:Lipid ratio between sampling periods
+
+
+```{r my-plot2, echo=FALSE, fig.width=10, fig.height=5}
+
+# sort values so they appear chronologically on the plot
+
+data_pl$sampling_period <- factor(data_pl$sampling_period, levels = c("Spring", "June", "July", "Early_August", "Late_August"))
+
+# plot figure
+
+ggplot(data_pl, aes(x = sampling_period, y = concentration_pl, fill = bee_id)) + 
+  geom_boxplot(position = position_dodge2(preserve= "single"), outlier.shape = NA) + 
+  geom_point(position=position_jitterdodge(), alpha = 0.5) +
+  theme(text = element_text(family = "serif", color = "black"), axis.text = element_text(size=20), axis.title = element_text(size=20), legend.title = element_text(size = 20), legend.text = element_text(size=20))
+
+# save figure
+
+ggsave("outputs_figures/Figure1b.svg", width = 12, height = 6)
+```
+*P:L content in honey bees (Apis) and bumble bees (Bombus) across sampling periods. sampling period: p=0.00123. bee id:sampling period: p=0.82768.*
+
+#### Figure 1c: Protein:Lipid ratio between habitat types
+
+```{r my-plot3, echo=FALSE, fig.width=10, fig.height=5}
+
+# sort values so they appear chronologically on the plot
+
+data_pl$site_type <- factor(data_pl$site_type, levels = c("Valley", "Edge", "Forest"))
+
+# plot figure
+
+ggplot(data_pl, aes(x = site_type, y = concentration_pl, fill = bee_id)) + 
+  geom_boxplot(position = position_dodge2(preserve= "single"), outlier.shape = NA) + 
+  geom_point(position=position_jitterdodge(), alpha = 0.5) +
+  theme(text = element_text(family = "serif", color = "black"), axis.text = element_text(size=20), axis.title = element_text(size=20), legend.title = element_text(size = 20), legend.text = element_text(size=20))
+
+# save figure
+
+ggsave("outputs_figures/Figure1c.svg", width = 8, height = 6)
+
+
+```
+*P:L content in honey bees (Apis) and bumble bees (Bombus) across the different habitats included in the study. site type: p=0.03749. bee id:site type: p=0.04939.*
+
+
+# Results
+
+## Main Findings
+
+### P:L Analysis
+*P:L concentration was not significantly different between bee genera, as shown in Figure 1a (p=0.23). Sampling period, shown in Figure 1b, was significantly associated with differences in P:L content (p=0.001). However, sampling period did not significantly impact the differences in P:L content collected by bumble bees and honey bees (p=0.83). Site type, shown in Figure 1c, was also significantly associated with differences in P:L content (p=0.04). Site type was also significantly associated with differences in P:L content between bumble bees and honey bees (p=0.05).*
+
+# Discussion and Limitations
+
+## Discussion
+
+*No significant difference was found between the P:L content collected by bumble bees and honey bees. However, honey bees collected a wider range of P:L content from plants. This could imply that honey bees are more flexible in the P:L content they collect. Regarding the sampling period, these data suggest a seasonal decline in P:L content in both honey bee and bumble bee pollen. This is suggested by the decline in P:L content from June to late August. This could be due to changes in the floral landscape over time. For example, the P:L content of pollen from plants blooming in June could be higher on average than that from plants blooming in August. However, further tests are needed to confirm this theory. Overall, P:L concentration changed significantly across sampling periods (p=0.001). However, sampling period did not significantly influence P:L content for bumble bees and honey bees. The habitat data suggest that bumble bees in forests and valleys collect pollen with higher P:L content than honey bees at the same sites, while collecting pollen with similar P:L content at edge sites. This could suggest that bumble bees are selectively foraging on plants with higher P:L pollen in forests and valleys. Further analysis is needed to assess floral diversity across sites. Site type significantly impacted P:L concentration (p=0.04). Site type also significantly influenced P:L concentration in bumble bees and honey bees (p=0.05).*
+
+## Limitations
+
+*One limitation of this study is the skewed sample size, especially across sampling periods. As is the case in many ecological studies, wild populations of organisms can vary across time and space. Another limitation is that these data do not give any information on what specific plants are driving the different patterns in P:L content. For that, future analysis is needed.*
+
+### References
+
+*data source: https://github.com/hec5351/WFS-Final-Project*
+
+### Session Information
+
+```{r session-info}
+sessionInfo()
+```
+
+# GitHub repository and version control
+
+The project is stored in a GitHub repository: <https://github.com/hec5351/WFS-Final-Project>
+The report is published at <https://hec5351.github.io/WFS-Final-Project/>
