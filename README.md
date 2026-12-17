@@ -41,4 +41,4 @@ The R packages needed are dplyr, tidyverse, and ggplot2.
 
 ### Instructions
 
-Download the .Rmd file stored in the  folder. From there, load the required packages and run all commands in the order they appear. Alternatively, click "Knit" and view the analysis as HTML. 
+Download the .Rmd file stored in the  folder. From there, load the required packages and run all commands in the order they appear. You can also click "Knit" and view the analysis as HTML. Alternatively, download scripts/final-project.R and run all commands in order. This is the same analysis, but in .R format without the report. 
