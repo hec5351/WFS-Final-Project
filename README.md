@@ -25,6 +25,7 @@ These differences will help establish how honey bees and bumble bees differ in p
 
 **data_processed**: My processed CSV file.  
 
+**scripts**: Contains my analysis in a .R file.  
 
 **output_figures**: Figures generated from my analysis.  
 
