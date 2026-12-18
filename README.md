@@ -37,9 +37,19 @@ The report is published at <https://hec5351.github.io/WFS-Final-Project/>
 
 ### Packages needed
 
-The R packages needed are dplyr, tidyverse, and ggplot2.
+The R packages needed are rmarkdown, knitr, dplyr, tidyverse, svglite, and ggplot2. If these packages are not already installed, do so before running the code:
 
+```bash
+          install.packages(c(
+            "rmarkdown",  # renders the .Rmd report into HTML
+            "knitr",      # runs the R code chunks
+            "dplyr",      # filters summarizes the data
+            "tidyverse",  # data-wrangling 
+            "ggplot2",    # plots data
+            "svglite"     # save figures as .svg files
+          ))
+```
 
 ### Instructions
 
-Download the .Rmd file stored in the  folder. From there, load the required packages and run all commands in the order they appear. You can also click "Knit" and view the analysis as HTML. Alternatively, download scripts/final-project.R and run all commands in order. This is the same analysis, but in .R format without the report. 
+Download the packages using the instructions above before running the code. Download the .Rmd file. From there, load the required packages and run all commands in the order they appear. You can also click "Knit" and view the analysis as HTML. Alternatively, download scripts/final-project.R and run all commands in order. This is the same analysis, but in .R format without the report. 
