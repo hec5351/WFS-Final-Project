@@ -10,14 +10,13 @@ output:
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-knitr::opts_knit$set(root.dir = "../WFS-final-project")
 ```
 
 # Questions and Background
 
 ## Background
 
-*My data cover the nutritional value of pollen I collected from bumble bees (genus Bombus) and honey bees (genus Apis) in summer 2025. I collected the pollen samples by catching bees with aerial nets, placing them on ice, and using sterile forceps to remove pollen balls from their corbiculae (specialized pollen-collecting baskets on the hind legs). Pollen balls were collected from honey bees and bumble bees at 12 sites in June, July, early August, and late August. These 12 sites consisted of 3 site types: valley, edge, and forest. Each site type had 3 individual sites to act as replicates. I use the terms site type and habitat interchangeably in this report. I pooled the pollen balls by genus and analyzed the protein-to-lipid (P:L) ratio. P:L is obtained by dividing the total protein content of the pollen by its total lipid content. This will allow me to quantify the total nutritional content of the pollen. Typically, the higher the P:L, the more nutrient-dense the pollen. Therefore, I want to see whether P:L changes across sampling periods and site types for two prominent pollinators in Pennsylvania. Identifying places and times when P:L is low will help me determine when and where bees may be vulnerable due to inadequate nutrition. There is data from 57 samples total. The variables I am measuring are sampling period, habitat type, bee genus, and protein-to-lipid ratio.*
+*My data cover the nutritional value of pollen I collected from bumble bees (genus Bombus) and honey bees (genus Apis) in summer 2025. I collected the pollen samples by catching bees with aerial nets, placing them on ice, and using sterile forceps to remove pollen balls from their corbiculae (specialized pollen-collecting baskets on the hind legs). I collected pollen balls from honey bees and bumble bees at 12 sites in June, July, early August, and late August. These 12 sites consisted of 3 site types: valley, edge, and forest. Each site type included 3 individual sites as replicates. I use the terms site type and habitat interchangeably in this report. I pooled the pollen balls by genus and analyzed the protein-to-lipid (P:L) ratio, an important measure of how nutritious pollen is for bees. P:L is calculated by dividing the pollen's total protein content by its total lipid content. Typically, the higher the P:L, the more nutrient-dense the pollen. Therefore, I want to see whether P:L changes across sampling periods and site types for two prominent pollinators in Pennsylvania. Identifying places and times when P:L is low will help me determine when and where bees may be vulnerable due to inadequate nutrition. There is data from 57 samples total. The variables I am measuring are sampling period, habitat type, bee genus, and protein-to-lipid ratio.*
 
 ## Research Questions
 
@@ -31,10 +30,10 @@ knitr::opts_knit$set(root.dir = "../WFS-final-project")
 
 # Data: source and preparation in R 
 
-*WFS-final-project: Parent directory that contains the following directories: final-project.Rmd ; final-project.hmtl ; data_raw ; data_processed ; scripts ; outputs_figures ; README.md. My data source: This data was collected in central Pennsylvania during the Summer of 2025 via aerial netting of bumble bees and honey bees and removal of pollen with tweezers. The sample size is 57. This data can be obtained by downloading it from the following link: https://github.com/hec5351/WFS-Final-Project. There is one raw data file titled data_raw.csv. Each row in this dataset represents one pooled pollen sample per bee genus at each site. The columns are individual bee id, date collected, bee genus, bee caste, site, site type, sampling period, lipid concentration, protein concentration, and protein:lipid concentration. Data_processed contains one file. This file is the same as data_pl.csv, except an error in labeling is corrected.*
+*WFS-Final-Project: Parent directory that contains the following directories: final-project.Rmd ; final-project.hmtl ; data_raw ; data_processed ; scripts ; outputs_figures ; README.md. My data source: This data was collected in central Pennsylvania during the Summer of 2025 via aerial netting of bumble bees and honey bees and removal of pollen with tweezers. The sample size is 57. This data can be obtained by downloading it from the following link: https://github.com/hec5351/WFS-Final-Project. There is one raw data file titled data_raw.csv. Each row in this dataset represents one pooled pollen sample per bee genus at each site. The columns are individual bee id, date collected, bee genus, bee caste, site, site type, sampling period, lipid concentration, protein concentration, and protein:lipid concentration. Data_processed contains one file. This file is the same as data_pl.csv, except an error in labeling is corrected.*
 
 ```
-WFS-final-project/
+WFS-Final-Project/
 ├── final-project.Rmd
 ├── final-project.html
 ├── data_processed
@@ -57,7 +56,7 @@ WFS-final-project/
 | `README.md` | A short description of the project. |
 | `data_raw` | The original data files, exactly as downloaded. These are never edited. |
 | `data_processed` | Cleaned data. |
-| `scripts` | Containsmy analysis in a .R format. |
+| `scripts` | Contains my analysis in a .R format. |
 | `outputs_figures` | Figures produced by the scripts. |
 
 ## Raw Data
@@ -116,9 +115,12 @@ str(file1)
 ## Step 1: Load Packages
 
 ```{r load-packages}
-library(dplyr) #core functions
-library(tidyverse) #core functions
+library(rmarkdown) #renders .Rmd into HTML
+library(knitr) #runs code chunks
+library(dplyr) #filters and summarizes data
+library(tidyverse) #data-wrangling
 library(ggplot2) #used to generate plots
+library(svglite) #save figures as .svg
 ```
 
 ## Step 2: Load Datasets
@@ -221,7 +223,7 @@ ggsave("outputs_figures/Figure1c.svg", width = 8, height = 6)
 
 ## Discussion
 
-*No significant difference was found between the P:L content collected by bumble bees and honey bees. However, honey bees collected a wider range of P:L content from plants. This could imply that honey bees are more flexible in the P:L content they collect. Regarding the sampling period, these data suggest a seasonal decline in P:L content in both honey bee and bumble bee pollen. This is suggested by the decline in P:L content from June to late August. This could be due to changes in the floral landscape over time. For example, the P:L content of pollen from plants blooming in June could be higher on average than that from plants blooming in August. However, further tests are needed to confirm this theory. Overall, P:L concentration changed significantly across sampling periods (p=0.001). However, sampling period did not significantly influence P:L content for bumble bees and honey bees. The habitat data suggest that bumble bees in forests and valleys collect pollen with higher P:L content than honey bees at the same sites, while collecting pollen with similar P:L content at edge sites. This could suggest that bumble bees are selectively foraging on plants with higher P:L pollen in forests and valleys. Further analysis is needed to assess floral diversity across sites. Site type significantly impacted P:L concentration (p=0.04). Site type also significantly influenced P:L concentration in bumble bees and honey bees (p=0.05).*
+*No significant difference was found between the P:L content collected by bumble bees and honey bees. However, honey bees collected a wider range of P:L content from plants. This could imply that honey bees are more flexible in the P:L content they collect. Regarding the sampling period, these data suggest a seasonal decline in P:L content in both honey bee and bumble bee pollen. This is suggested by the decline in P:L content from June to late August. This could be due to changes in the floral landscape over time. For example, the P:L content of pollen from plants blooming in June could be higher on average than that from plants blooming in August. However, further tests are needed to confirm this theory. Overall, P:L concentration changed significantly across sampling periods (p=0.001). However, sampling period did not significantly influence P:L content collected by bumble bees and honey bees. The habitat data suggest that bumble bees in forests and valleys collect pollen with higher P:L content than honey bees at the same sites, while collecting pollen with similar P:L content at edge sites. This could suggest that bumble bees are selectively foraging on plants with higher P:L pollen in forests and valleys. Further analysis is needed to assess floral diversity across sites. Site type significantly impacted P:L concentration (p=0.04). Site type also significantly influenced P:L concentration in bumble bees and honey bees (p=0.05).*
 
 ## Limitations
 
