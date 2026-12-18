@@ -28,7 +28,7 @@ jobs:
 
       - name: Install R package dependencies
         run: |
-          install.packages(c("rmarkdown", "knitr", "dplyr", "tidyverse", "ggplot2"), "svglite")
+          install.packages(c("rmarkdown", "knitr", "dplyr", "tidyverse", "ggplot2", "svglite"))
         shell: Rscript {0}
 
       - name: Render report
