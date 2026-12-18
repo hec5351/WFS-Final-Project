@@ -1,7 +1,10 @@
 ## Step 1: Load Packages
-library(dplyr) #core functions
-library(tidyverse) #core functions
+library(rmarkdown) #renders .Rmd into HTML
+library(knitr) #runs code chunks
+library(dplyr) #filters and summarizes data
+library(tidyverse) #data-wrangling
 library(ggplot2) #used to generate plots
+library(svglite) #save figures as .svg
 
 ## Step 2: Load Datasets
 setwd <- ("../WFS-final-project")
